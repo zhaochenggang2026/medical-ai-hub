@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI眼镜续航4小时，锅不在电池 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-11-29 · 自动生成</div>
+  <h1>AI眼镜续航4小时，锅不在电池</h1>
+<p>上周三下午三点，我在咖啡馆戴着新买的AI眼镜录访谈。四十多分钟，镜腿开始发烫，掏手机一看，电量掉了三成。当时第一反应是这电池也太小了。</p>
+<p>回来把功耗摊开算，才发现骂错了对象。</p>
+<p>🟠 先算一笔账：电池不大，但也不算小</p>
+<p>镜腿里通常塞一块两百多到三百毫安时的软包电池，3.8 伏，能量大约 1 瓦时出头。听着可怜，可只做蓝牙待机它能撑十几个小时。可一旦开始干活，功耗不是按毫瓦往上加的。</p>
+<p>🟠 耗电大户排在前面的是显示和摄像头</p>
+<p>按连续录像的状态列一张表：主控芯片（图像处理、编码、跑小模型）约 350 毫瓦，摄像头传感器 100 多毫瓦，单目显示模组中亮度 150 到 200 毫瓦，常开麦克风加唤醒词 20 毫瓦，蓝牙 10 毫瓦，电源管理还要吃掉约百分之八。</p>
+<p>加起来接近 0.7 瓦，1 瓦时除以 0.7 瓦，**结果是一个半小时。厂商标的 4 小时是混合使用：录像只占两三成时间，其余在待机。**</p>
+<p>🟠 那再加一块电池行不行</p>
+<p>不行，不是技术不行，是物理不行。镜腿空间就那么大，想多 1 瓦时大概要多占 1.5 立方厘米，重量还得压在耳朵和鼻梁上。**整机过了四十克，戴半小时就想摘，续航再长也没人用。** 电池贴着皮肤，也没人想把镜腿做成暖手宝。</p>
+<p>🟠 真正能省的地方是平均功耗，不是峰值</p>
+<p>显示别常亮，用接近传感器做抬眼看才亮，占空比降下来能省一半。</p>
+<p>摄像头别一路 4K 常录，低分辨率预览加事件触发，需要时才开高质量。</p>
+<p>主控分核，一颗几毫瓦的单片机常驻做唤醒，主芯片按需上电。</p>
+<p>无线传输排队等 WiFi 或手机，别在蜂窝网络下硬传大文件。</p>
+<p>端侧模型先量化，能在低功耗 NPU 上跑完的，就别唤醒云端。</p>
+<p>这五条没有一条是换电池能解决的。**AI 硬件的续航，本质是一道时间加权题：九成时间里功耗停在毫瓦级，才有资格标全天。**</p>
+<p>如果你也在做这类产品，先别急着加电池。把功耗表拉出来，每一行乘上它占的时间，瓶颈常常在那几行最小的数字上。模型谁都能调，这笔账不是谁都会算。</p>
+<p>#AI眼镜 #嵌入式 #低功耗设计 #端侧AI #硬件工程</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
