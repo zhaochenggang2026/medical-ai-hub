@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型跑通了，麻烦才刚开始 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-11-30 · 自动生成</div>
+  <h1>模型跑通了，麻烦才刚开始</h1>
+<p>&gt; 小红书选题序号 145：「STM32上跑AI，10分钟视频53万播放：99%的人卡在部署之后」</p>
+<h2>发布标题（20字内）</h2>
+<p>模型跑通了，麻烦才刚开始</p>
+<h2>正文（可直接复制）</h2>
+<p>周五晚上八点，同事把模型烧进板子，串口第一次打出结果，整个工位都在欢呼。三天后同样的程序半夜两点忽然死机，屏幕上只剩一堆乱码。那一刻我才明白，跑通和能用之间隔着一条很宽的河。</p>
+<p>🟠 第一件要补的，是测。</p>
+<p>跑通只证明这条路能走，不证明走得对。模型从电脑搬到板子上，中间要经过量化和图优化，数字一定会变。变多少，得拿一批真实数据重跑一遍，和电脑上的结果逐个对比。行话叫回归测试，说人话就是搬家前后逐一清点。我习惯留 200 条真实样本，每次改一行代码就重跑，误差超过阈值立刻定位到是哪一层出的问题。</p>
+<p>🟠 第二件，是长跑稳定性。</p>
+<p>实验室里的测试都只跑几分钟，而设备要连续开几个月，这两件事完全不是一回事。内存的坑最典型：激活缓冲、任务栈、通信缓存同时向一块 RAM 伸手，编译能过，跑十分钟才崩，崩的位置每次还不一样。这类问题只能靠长时间压测，再盯着剩余堆空间的水位看，别等客户现场才见。</p>
+<p>🟠 第三件，是喂进去的数据。</p>
+<p>很多项目在实验室数据上指标漂亮，装到现场就掉一半。不是模型退化，是输入变了，光照、噪声、器件个体差异都在动。部署时最好留一条轻量日志通道，定期抽一段真实输入回传，哪怕只存特征不存原图。这条通道平时不说话，出事时能救命。</p>
+<p>跑通那一刻的快乐是真的，但它只是入场券。**真正决定一个端侧 AI 项目成败的，是跑通之后的测、稳、喂三件事，它们不性感，却一件都省不掉。**</p>
+<p>如果你也刚把模型搬上板子，先别急着发朋友圈。拿半天时间把这三件事各搭一个最小流程，以后会谢谢现在的自己。</p>
+<h2>标签</h2>
+<p>#端侧AI #STM32 #嵌入式开发 #AI部署 #嵌入式C</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
