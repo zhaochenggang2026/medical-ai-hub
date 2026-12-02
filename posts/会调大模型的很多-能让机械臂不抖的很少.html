@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会调大模型的很多，能让机械臂不抖的很少 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-02 · 自动生成</div>
+  <h1>会调大模型的很多，能让机械臂不抖的很少</h1>
+<p>&gt; 小红书选题序号 147：「具身智能抢人，嵌入式工程师转机器人：缺的不是大模型，是实时控制+传感器融合+功能安全」</p>
+<h2>发布标题（20字内）</h2>
+<p>会调大模型的很多，能让机械臂不抖的很少</p>
+<h2>正文（可直接复制）</h2>
+<p>周日晚上十一点，我刷到一条招聘：人形机器人控制工程师，薪资区间比我高二分之一。我抬头看了看桌上那块 STM32 板子，第一反应不是羡慕，是有点心慌。</p>
+<p>🟠 慌完冷静下来，发现很多人看错了这一波。</p>
+<p>大家默认具身智能等于大模型装进身体，所以拼命去学提示词、学 Agent 框架。真去翻招聘 JD，排在前面的却是三样很旧的东西：实时控制、传感器融合、功能安全。行话叫底层，说人话就是身体的本能。</p>
+<p>🟠 先说实时控制。</p>
+<p>大模型想一件事要几百毫秒，机械臂要在一个毫秒内把关节力矩调回来，中间差了两三个数量级。你写一个 1kHz 的控制环，中断里不能有动态内存分配，不能有阻塞调用，任务周期抖动要压在微秒级。这些全是嵌入式工程师的日常，做上层算法的人反而不熟。</p>
+<p>🟠 再说传感器融合。</p>
+<p>IMU 有零偏，编码器有量化误差，力矩传感器会温漂。把三个都不准的东西合成一个能用的姿态估计，靠卡尔曼滤波、时间戳对齐、标定流程。听起来像数学，落地全靠工程经验：采样不同步会怎样，坐标系搞反会怎样，滤波参数调大发散了怎么找回来。</p>
+<p>🟠 第三样是功能安全。</p>
+<p>机器人要和人在同一空间干活，急停、限速、安全监控回路必须独立于主控，一旦失效要能进安全状态。工业上有 IEC 61508 和 ISO 13849 那一套，要求写清危害分析、验证记录、失效率。这块最枯燥，也最不容易被替代，因为 AI 生成得了一段代码，生成不了一份签过字的验证报告。</p>
+<h4>真正稀缺的从来不是会不会用大模型，而是你能不能让一台带电机的设备，在物理世界里稳稳地动。</h4>
+<p>🟠 所以转型没那么多玄学。</p>
+<p>不用从零学一个新专业。你手上的定时器、DMA、中断优先级、看门狗，换个对象就是机器人的关节和底盘。缺的是补两块：一是控制理论里最实用的部分，PID、状态观测器、轨迹插补，看懂别人的算法就够；二是安全标准和现场调试习惯，从工控机和 AGV 项目里蹭经验最快。</p>
+<p>AI 把写代码的门槛拉得很低，反而把判断力和工程纪律衬得更贵。心慌很正常，慌完把手边这台设备调到不抖、不断、不失步，你其实已经站在那条队伍里了。</p>
+<h2>标签</h2>
+<p>#嵌入式开发 #具身智能 #机器人控制 #STM32 #职业成长</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
