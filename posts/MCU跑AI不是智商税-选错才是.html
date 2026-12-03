@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCU跑AI不是智商税，选错才是 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-03 · 自动生成</div>
+  <h1>MCU跑AI不是智商税，选错才是</h1>
+<p>&gt; 小红书选题序号 148：单片机上跑AI是真刚需还是智商税？Cortex-M纯软件、STM32N6与ESP32-P4内置NPU三条路线实测对比</p>
+<h2>发布标题（20字内）</h2>
+<p>MCU跑AI不是智商税，选错才是</p>
+<h2>正文（可直接复制）</h2>
+<p>周五晚上十一点，板子上的模型第一次在串口打出结果，延迟两百毫秒。客户在群里问了一句：这个能实时吗。我一时不知道怎么回。</p>
+<p>🟠 先说结论，单片机上跑AI不是智商税，但九成人把它当成了默认选项。</p>
+<p>行话叫端侧推理，说人话就是让设备自己判断，不用把数据发到云端。数据不能出门、断网也要能用、延迟要压到几十毫秒，这三条只要中了一条，本地跑就是刚需。一条都不中，云上跑更便宜。</p>
+<p>🟠 再分三条路线，差别不在谁更先进，在谁更适合你的模型。</p>
+<p>第一条是Cortex-M纯软件，靠CMSIS-NN和X-CUBE-AI把模型压小，在M4、M7上跑。算力只有几百MOPS量级，装得下的模型常常只有几十KB，适合关键词唤醒、振动异常判断这类小任务。成本最低，功耗最低。</p>
+<p>第二条是STM32N6，片上带NPU，官方标称六百GOPS级别，视觉模型能跑进几十毫秒。代价是BGA封装、外部存储和更高的调试门槛，适合真有图像或多通道高频信号的场景。</p>
+<p>第三条是ESP32-P4，RISC-V双核配AI指令加速，还带摄像头和屏幕接口，更像一颗带AI加速的通用SoC。做带屏交互终端顺手，但工具链成熟度还差一截，无线也要外挂。</p>
+<p>🟠 选型别先比参数，先算三笔账。</p>
+<p>第一笔是延迟预算，你的控制环多久跑一次，推理占多少。第二笔是内存，权重、激活缓冲、通信缓存都要塞进片上RAM，装不下就是装不下，很多项目卡在这里而不是卡在算力。第三笔才是成本，芯片、存储、散热、认证都要算。</p>
+<h4>顺序反了，要么买一颗用不上的NPU，要么省几块钱换来三个月调试。</h4>
+<p>🟠 真正的智商税有三种。</p>
+<p>把云上训好的大模型原样搬下来；花大价钱上NPU却只跑一个几KB的模型；为了发布会上的AI两个字加一颗芯片，实际需求只是阈值判断。硬件从来不背这个锅。</p>
+<p>选型这件事，比参数更值钱的是先把需求问清楚。想明白设备到底要多快、多省、多小，路线自己就浮出来了。慢一点没关系，方向对就行。</p>
+<h2>标签</h2>
+<p>#端侧AI #STM32 #嵌入式开发 #AI部署 #硬件选型</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
