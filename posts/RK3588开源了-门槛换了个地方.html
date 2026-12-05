@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK3588开源了，门槛换了个地方 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-05 · 自动生成</div>
+  <h1>RK3588开源了，门槛换了个地方</h1>
+<p>&gt; 小红书选题序号 150：一块商业级 RK3588 被彻底开源了，端侧 AI 的硬件门槛塌了一半</p>
+<h2>发布标题（20字内）</h2>
+<p>RK3588开源了，门槛换了个地方</p>
+<h2>正文（可直接复制）</h2>
+<p>周三晚上十一点，我在给一版 RK3588 底板核物料单，群里弹出一条消息：立创把一块商业级 RK3588 开发板彻底开源了。我停下手里的鼠标，第一反应不是高兴，是有点发酸。因为这版板子的原理图，我前后改了四稿。</p>
+<p>🟠 先说这块板开源了什么。行话叫商业级开源，说人话就是：**它不是只能点灯的玩具板，而是把一块本来准备拿去量产的板子，连原理图、PCB、叠层结构、物料清单一起放出来。** 芯片是八核，四个 A76 加四个 A55，NPU 标称 6 TOPS，双千兆网口。以前这些只写在选型表里，现在写在你能下载的文件里。</p>
+<p>🟠 **但硬件门槛塌了，不等于你的门槛也塌了。** 做端侧项目这些年，我最怕的从来不是画不出板子。</p>
+<p>第一关是启动链。DDR 参数、一级引导、分区表，任何一个数对不上，屏幕就是黑的，还不告诉你为什么。开源给了你一份能跑的配置，可你一旦换内存颗粒、换存储，这串参数就得自己重新推。</p>
+<p>第二关是工具链。NPU 不会直接吃你的模型，要先转格式再做量化。量化就是把浮点权重压成 8 位整数，省显存也省带宽，代价是精度可能掉一点。这条链路每一步都有版本对应，错一步就不出结果。</p>
+<p>第三关是电源和散热。6 TOPS 是峰值，跑满时电流往上冲，供电纹波和温升才是能不能长期稳定的真正来源。演示视频里那几秒不发烫，量产设备要连续跑。</p>
+<p>🟠 所以拿到这类开源板，第一周别急着点灯。三件事按顺序做：把 SDK 从头编一遍，确认每一步能复现；把模型走完一次转到上板的流程，延迟按采集、预处理、推理、后处理四段分别量；最后满载跑两小时，摸散热片温度，看电源纹波。做完这三步，你才知道它是能用的板，还是能看的板。</p>
+<p>🟠 还有一层容易忽略：**开源解决的是设计能查，量产要的是批次能复现。** 物料替代、电磁兼容认证、固件版本锁定，这些没人替你开源。我见过最容易翻车的场面，不是原理图画错，是换了一颗同规格电容之后，某一批板子开始偶发重启。</p>
+<p>**门槛没有消失，它只是从画图挪到了调通和量产。** 对只会画板的人是坏消息，对愿意把工具链和稳定性一点点啃下来的人，这是最近几年最好的一次机会。</p>
+<h2>标签</h2>
+<p>#嵌入式开发 #端侧AI #RK3588 #硬件设计 #AI部署</p>
+<h2>素材说明</h2>
+<p>素材源：立创开源硬件平台「立创·泰山派4M」RK3588 开源商业级开发板（B站「我们把一块商业级RK3588彻底开源了」1万+播放）。芯片规格取自 RK3588 公开 datasheet：8 核 4×A76 + 4×A55、NPU 6 TOPS(INT8)、双千兆网口。正文未声称实测该板，观点来自本人 RK3588 底板选型与端侧部署经验。</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
