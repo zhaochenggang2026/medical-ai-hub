@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI能改你的代码，也能读你的私钥 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-07 · 自动生成</div>
+  <h1>AI能改你的代码，也能读你的私钥</h1>
+<p>昨晚十一点，我装完一个 AI 编码工具。那期视频三百多万播放，前三分钟全在讲怎么点下一步。装完我没急着打开工程，先问了它一句：你能看到我电脑上哪些文件。它的回答让我把项目关了。</p>
+<p>🟠 它拿到的不是一个输入框，是一个 shell</p>
+<p>**能自己改代码的 agent，本质就是一个有登录权限的账号**，只是手比你快。你在终端能干的它都能干：读文件、装包、连数据库、push 代码、ssh 到别的机器。</p>
+<p>🟠 最容易漏掉的三样</p>
+<p>**密钥。** ~/.ssh 私钥、.env、云凭证、kubeconfig、git 里存的 token。它读了就进上下文，上下文就到了远端。你以为只是问了个技术问题，实际是把门钥匙拍了张照传出去。</p>
+<p>**工程边界。** 顺手 pip install 换掉依赖版本，顺手改 .git/hooks，顺手清一次 build。代码没错，但环境不可复现了，两天后你自己编译不过。</p>
+<p>**执行和网络。** 能跑脚本就能 curl 外网，能 npm install 就会跑 postinstall。沙箱默认多是关的，因为开了体验变慢，这个取舍它替你做了。</p>
+<p>做嵌入式还多一层：串口、烧写器、电源控制都有物理后果。一条 flash 命令地址写错，板子就回不来，而且这个错误不进 git。</p>
+<p>🟠 装完十分钟，划边界半小时</p>
+<p>**别用主账号。** 单独建低权限用户或容器，只挂当前工程目录，别把整个 home 递过去。</p>
+<p>**先关自动执行。** 一命令一确认。白名单放 git status、diff、ls、grep、跑测试；黑名单挡死 rm、curl、ssh、docker、dd。</p>
+<p>**密钥挪出仓库。** .env 用环境变量注入，再翻一遍 .gitignore。</p>
+<p>**给一条独立分支。** 它改副本，你看完 diff 再合。</p>
+<p>**留执行记录。** 每周扫一眼它跑过哪些命令，异常通常不是坏心眼，是顺手。</p>
+<p>🟠 最后</p>
+<p>不是说工具不好。是真的好用，我现在的脏活基本都给它了。只是**装完就全权托管，等于把开发机的钥匙顺手递出去**，而钥匙递出去，收回来要靠运气。</p>
+<p>装十分钟，问它一句权限有多大，再花半小时把边界划清楚。这半小时不是防御，是给自己买的保险。</p>
+<p>#AI编程 #嵌入式开发 #开发环境安全 #权限管理 #AI工具</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
