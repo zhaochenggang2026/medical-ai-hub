@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 接管我的嵌入式开发一周：能干的，和纯属幻想的 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-08 · 自动生成</div>
+  <h1>AI 接管我的嵌入式开发一周：能干的，和纯属幻想的</h1>
+<p>🟠 **上上周一早上八点，我把一周的嵌入式活儿交给了 AI 分身。**</p>
+<p>八个角色，分别管硬件、软件、测试，每天早上自动开站会，给我一份任务清单。头两天是真的爽，第三天开始出一身冷汗。</p>
+<p>先说结论：**AI Agent 能接管的是流程和样板，接管不了的是硬件本身。**</p>
+<p>🟠 **它真能干的部分，比我预想的多**</p>
+<h4>一，样板驱动和协议栈骨架。</h4>
+<p>SPI、I2C、UART 的初始化，加上一圈环形缓冲和超时重传，它写得比人快三倍，风格还统一。人话解释：这类代码是照手册抄的规矩活，不涉及判断。</p>
+<h4>二，测试脚本和工具链。</h4>
+<p>串口抓包解析、批量烧录、CI 里的编译检查，这些跑在电脑上、跟芯片无关的活，它基本一次过。</p>
+<h4>三，把站会和文档串成一条线。</h4>
+<p>我让它每天收集八个角色的进度，汇总成一份纪要。所谓分身不玄，本质是给同一个模型配不同的提示词和记忆，让它站在不同岗位上各说各的。</p>
+<p>🟠 **它纯属幻想的部分，我踩得很实**</p>
+<h4>一，时序裕量。</h4>
+<p>我让它优化一段中断服务程序，它把保护逻辑删了，理由是看起来冗余。上板一跑，偶发丢帧。**它没见过示波器，不知道什么叫留余量。**</p>
+<h4>二，寄存器和勘误。</h4>
+<p>芯片不在它的训练数据里，它会一本正经编出不存在的位域。这种错编译能过，运行时才炸。</p>
+<h4>三，量产一致性。</h4>
+<p>EMC、温漂、批次差异，这些要在真实产线和环境下才暴露的问题，它连提问都提不到点上。</p>
+<p>🟠 **所以我现在怎么用它**</p>
+<p>脏活全给它，判断留给自己。样板代码、脚本、文档、评审清单，能外包就外包；架构、时序、硬件相关的决策，一个字都不让它定。**它是高级实习生，不是你的架构师。**</p>
+<p>🟠 **最后**</p>
+<p>嵌入式的门槛从来不在写代码，在理解硬件。AI 搬走了门槛的一部分，但没搬完。愿意让它干脏活、自己腾出手去吃透硬件的人，正在悄悄拉开差距。</p>
+<p>🔖 **#嵌入式开发 #AI编程 #AI Agent #STM32 #端侧AI #工程师成长**</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
