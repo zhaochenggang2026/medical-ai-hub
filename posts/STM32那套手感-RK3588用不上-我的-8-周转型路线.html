@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM32那套手感，RK3588用不上：我的 8 周转型路线 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-09 · 自动生成</div>
+  <h1>STM32那套手感，RK3588用不上：我的 8 周转型路线</h1>
+<p>🟠 **上个月某个晚上十点，我把 RK3588 的板子插上电，屏幕一片黑。**</p>
+<p>串口只刷了半屏启动日志就停住。手边还是那台老 STM32 调试器，第一次觉得熟手法不管用了。</p>
+<p>先说结论：**从 STM32 到 RK3588，不是换芯片，是换一整套干活的规矩。**</p>
+<p>🟠 **第一步，把心态从「我写程序」换成「我配置系统」**</p>
+<p>STM32 上，程序从复位向量开始，每一行都由你定。RK3588 上，你先要面对 uboot、内核、根文件系统这三层，跑起来才轮到你的程序。人话：以前从空地盖房子，现在接手一栋盖好的楼，得先看懂水电图。</p>
+<p>🟠 **我的 8 周怎么排**</p>
+<p>**第 1 到 2 周，Linux 基本功。** shell、权限、进程、交叉编译（电脑上编出板子能跑的二进制）。你在命令行里待满两周，才会发现以前全是鼠标操作。</p>
+<p>**第 3 到 4 周，系统与驱动。** 搞清 uboot 到内核到文件系统的启动链条，看懂设备树（给内核的一张硬件清单，板子上几个 I2C、接了什么都写在这）。外设先别写驱动，用 libgpiod 点灯读传感器，两天就有反馈。</p>
+<p>**第 5 到 6 周，端侧推理。** RK3588 自带 6 TOPS 的 NPU，模型要用 RKNN Toolkit2 在电脑上转成 rknn 再丢给板子。**量化才是这一步的门槛**，INT8 之后精度掉多少，看你拿什么数据当校准集。</p>
+<p>**第 7 到 8 周，做一个小闭环。** 采集、推理、输出控制，加日志和看门狗。跑通一次，比看十篇教程管用。</p>
+<p>🟠 **旧经验有一半能直接搬**</p>
+<p>时序理解、中断冲突的意识、示波器的用法、代码规范，全都算数。**你缺的不是硬件直觉，是 Linux 那一层抽象。** 反过来三个习惯得扔掉：直接怼寄存器、轮询主循环、单体思维。</p>
+<p>🟠 **三个让我返工的坑**</p>
+<p>交叉编译链了比板子新的库，编得过跑不起来。改设备树把调试串口关了，板子不吭声，只能进 Maskrom 重刷。模型在电脑上精度正常，上板掉一大截，校准集用了合成数据。</p>
+<p>🟠 **最后**</p>
+<p>**两边不是替代关系，是分工关系**：硬实时留给 MCU，算力和系统交给 A 核。转型难的不是学新东西，是承认旧手感在有些地方不管用了。承认了 8 周就够，不承认学两年还在门口转。</p>
+<p>🔖 **#嵌入式开发 #RK3588 #端侧AI #STM32 #Linux驱动**</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
