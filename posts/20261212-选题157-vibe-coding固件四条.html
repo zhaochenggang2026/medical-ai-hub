@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261212 选题157 vibe-coding固件四条红线 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-12 · 自动生成</div>
+  <p>🟠 **凌晨一点，我让 AI 写了一整段 DMA 收发代码，编译零警告，烧进板子，串口打出来的数据从第三个字节开始全是乱的。**</p>
+<p>那一刻比编译报错还难受。报错至少知道错在哪，全绿才是真的慌。</p>
+<p>Vibe coding 的逻辑是「先跑起来，错了再改」。这套在网页和脚本上成立，因为错了能回滚、能刷新。但固件不行。**固件是跑在硅片上的，错了就是电信号错了。**</p>
+<p>🟠 **红线一：编译通过不等于时序对**</p>
+<p>AI 看不到你芯片的时钟树，也不知道数据手册里那几行 setup 和 hold 时间。它按最标准的写法帮你配外设，语法完美，但你的采样窗口刚好错过了数据稳定区。**编译器只检查语法，不检查波形。**</p>
+<p>🟠 **红线二：中断服务函数里少让它写东西**</p>
+<p>AI 很喜欢在回调里加打印、做浮点运算、顺手申请一块内存。这些在桌面程序里不算事，进了中断全是雷。中断要的是几微秒内进、几微秒内出，**任何阻塞调用都会让后面的中断排队**，最后表现成偶发丢包。这种 bug 跑几十个小时才复现一次，最难查。</p>
+<p>🟠 **红线三：它不知道你的 RAM 还剩多少**</p>
+<p>你告诉它芯片型号，它能记得个大概，但记不住你工程里已经用掉多少。AI 生成的缓冲区爱往大了写，栈深度也不评估中断嵌套层数。上电前两周一切正常，第三周长跑就莫名重启。</p>
+<p>🟠 **红线四：错误处理它默认省略**</p>
+<p>翻它生成的驱动代码，几乎不判返回值。除了成功分支，其余默认世界很完美。**工业设备真正出事的从来不是主流程，是被悄悄忽略的那行 if。**</p>
+<p>🟠 **那 AI 还能不能用**</p>
+<p>能，而且很好用。我的分法很简单：模板代码、脚本、配置、注释、单元测试，全丢给它，一次几十行，我花五分钟过一遍。而上面这四条红线，时序、中断、内存、错误处理，必须自己签字。</p>
+<h4>把它当成打字很快的实习生，别当成签字的人。</h4>
+<p>🟠 说句实在话</p>
+<p>我刚工作那两年也走过弯路，觉得代码能跑就行。后来才懂，这行的门槛从来不在写字，而在知道哪一行不能省。AI 把重复劳动拿走了，留下来的正好是最值钱的部分。</p>
+<p>🔖 #嵌入式开发 #AI编程 #STM32 #固件 #VibeCoding</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
