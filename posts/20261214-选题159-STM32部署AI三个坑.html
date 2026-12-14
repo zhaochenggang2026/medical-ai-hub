@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261214 选题159 STM32部署AI三个坑 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-14 · 自动生成</div>
+  <p>🟠 **凌晨一点,板子上的模型每帧输出同一个数,同一段数据在 PC 上跑却完全正常。** 那一刻我才明白,把 AI 塞进 MCU,难的不是训练,是搬过去。</p>
+<p>现在让 MCU 跑 AI 已经很常见了。流程也不复杂:训练好的模型量化成 int8,用 Cube.AI 转成 C 代码,塞进工程编译烧录,官方文档半小时能看完。但真正上板的项目,十个里有八个卡在下面三个地方。</p>
+<p>🟠 **第一坑:量化是打折,不是复制**</p>
+<p>浮点模型转 int8,权重被压到 8 位,精度一定掉,只是掉多掉少。最容易翻车的是输入归一化:训练时用 [0,1],部署时忘了除 255,或者 scale 参数抄错一位。模型本身没坏,喂进去的数和训练时不是一个量纲,输出就变成一个常数。**先在 PC 上用同一段数据跑一遍生成的 C 代码,和 Python 逐层比误差,再上板。** 这一步十分钟,能省两天。</p>
+<p>🟠 **第二坑:算子不支持,模型被悄悄拆了**</p>
+<p>转换工具不是什么都认。碰到不支持的算子,它不报错停下,而是回落到 CPU 上算,或者把一层拆成好几段。结果看着能跑,速度慢十倍,内存也翻倍。转换完必须打开分析报告,把每层的 MAC 数和 fallback 项过一遍。做端侧,结构越朴素越好:普通卷积、深度可分离卷积、几层全连接,别上花活。</p>
+<p>🟠 **第三坑:RAM 是硬约束,算不准就 hardfault**</p>
+<p>权重可以放 Flash,激活值缓冲必须占 RAM,而且常常是最大那块。一颗 F4 只有一百多 K RAM,稍深一点的 1D 卷积网络激活值就要几十 K,再叠上堆栈、DMA 缓冲、通信队列,跑到第二层就撞墙。**转换时先看激活值峰值,再决定砍层还是换型号。** 还有个更隐蔽的坑是时序:把推理塞进中断里,采样周期立刻被拖长,数据就断了。</p>
+<p>🟠 说句实在话</p>
+<p>这三个坑都不在算法里,在工程里。模型跑通只说明它没错,能连续跑两小时、内存留有余量、时序不飘,才叫能用。我第一次上板也只盯着准确率,后来才学会先看内存表和时序图,再谈效果。</p>
+<p>🔖 #嵌入式开发 #STM32 #端侧AI #TinyML #AI部署</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
