@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261215 选题160 规范驱动开发 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-15 · 自动生成</div>
+  <p>🟠 **凌晨两点，我在改一段三个月前自己写的代码。改到一半想不起当初为什么这么写，翻需求文档，里面只有一句「支持数据上传」。** 那一刻心里有点凉。代码能跑，但我证明不了它是对的。</p>
+<p>现在到处在聊 Vibe Coding：把想法丢给 AI，几轮对话下来功能就跑起来了。但我这几年做安全关键设备的软件，按国际标准走的那套流程，恰好是反着来的：**先写清楚要什么，再写怎么做，最后才写代码。**</p>
+<p>🟠 这套做法叫 SDD，规范驱动开发。它的核心不是文档多，是**追溯链**：一条需求有编号，对应几条设计，设计对应哪几个函数，函数由哪几个测试用例覆盖。审的人不看代码漂不漂亮，只看这条链有没有断。汽车有 ISO 26262，工业有 IEC 61508，都是这个路子，已经跑了几十年。为什么要这么麻烦？因为这类设备出问题不是重启一下，是停线、是事故。**代价高到必须提前把话说死。**</p>
+<p>🟠 这套流程在纯手写代码的年代很磨人。改一个需求，要同步改需求表、设计图、测试用例，光文档能耗掉一半时间。</p>
+<p>AI 来了之后，这件事其实可以倒过来做。**让 AI 帮你把模糊的话补成规范，人只负责签字。** 我现在的做法是三步：</p>
+<p>一是**一个需求一张卡片**，必须带编号和一条能验证的验收条件。「支持数据上传」不算，要写成「每 100ms 上传一包，掉线 3 秒内重连，缓存不丢」。说不清的东西，先别让 AI 写。</p>
+<p>二是**提交必须带需求编号**。AI 生成的每一次改动，开头写清对应哪条需求。这不是给领导看的，是三个月后你自己查账用的。</p>
+<p>三是**测试反向指回需求**。每条需求至少要有一个用例，跑不过就拦住合并。缺哪条一眼能看见。</p>
+<p>🟠 有人觉得这套老古董拖慢了 AI 的速度。我的体会恰恰相反。**AI 最擅长的就是把一句话展开成完整的规范和对应的测试，它最不擅长的，是替你说要不要。** 老流程不是笨，是把代价前置了。现在写代码变便宜了，说清楚要什么、证明做到了，反而变贵了。</p>
+<p>🔖 #嵌入式开发 #AI编程 #VibeCoding #软件工程 #规范驱动开发</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
