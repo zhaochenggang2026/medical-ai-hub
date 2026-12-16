@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261216 选题161 三值量化 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-16 · 自动生成</div>
+  <p>🟠 **凌晨一点，我在一台 8G 显存的旧卡上折腾一个 27B 的模型。** 加载到一半显存就红了，进程被杀掉。我盯着终端发呆：难道本地跑大模型，真的只能堆硬件吗？</p>
+<p>这两天一个思路被反复讨论：**三值量化**。说白了，就是把每个权重压缩成三个数：负一、零、正一。本来要 16 位存的参数，**1.58 位就够**，27B 的模型算下来约 5.3GB，加上缩放系数和词表，差不多 5.9GB，8G 的卡终于能装下。</p>
+<p>🟠 为什么三个值就这么顶用？因为**大模型推理的瓶颈往往不在算力，在搬数据**。权重从显存搬到计算单元，带宽是有限的。权重小一点，每步要搬的量就小一些，速度自然上来。更妙的是，权重只剩负一、零、正一之后，矩阵乘里的乘法能退化成加减法：乘一个不用算，乘负一取个反号，乘零直接跳过。**乘加运算里最贵的乘法，被悄悄省掉了。**</p>
+<p>🟠 但是，天下没有白掉的三值。这里有两个坑。</p>
+<p>第一，**不是把现有模型四舍五入就能跑**。直接取整，精度掉得很厉害。要么从头按三值约束训练，要么用量化感知训练去补，让模型在训练时就习惯这种粗糙的表示。</p>
+<p>第二，**三值的收益靠算子支持**。推理框架如果没有对应的低比特内核，权重要在运行时展开回 16 位，省下的显存又还回去了。</p>
+<p>🟠 对做嵌入式的人，真正的启发不在 8G 显卡。是那条老经验又验了一次：**当表示精度落到 1 位 2 位，算子就从乘法变成加法，芯片的功耗和面积跟着换一种算法。** STM32 上的 TinyML、RK3588 的 NPU，走的都是这条思路。你不必在本地跑 27B，但「先问数据怎么表示，再问算力够不够」，这个顺序值得记住。</p>
+<p>大模型压缩大概率还会往更粗的表示走。不用急着追每个新名词，把手边的板子、手头的模型先用一次低比特推理跑通，比看十篇解读都实在。</p>
+<p>🔖 #三值量化 #端侧AI #大模型部署 #嵌入式AI</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
