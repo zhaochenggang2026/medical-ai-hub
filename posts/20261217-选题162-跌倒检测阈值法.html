@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261217 选题162 跌倒检测阈值法 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-17 · 自动生成</div>
+  <p>🟠 **晚上十一点，工地安全帽的样机在桌上突然尖了一声。** 我抓起来看，人站着没动。翻日志才明白：隔壁工位搬角钢，磕了一下桌子。那一刻挺沮丧，**跌倒检测这算法，怎么连坐着都判不清。**</p>
+<p>🟠 先说底子。帽子里那颗加速度计，三个轴各测一个方向的加速度。把三个数平方求和再开根，得到一个「总加速度」，行话叫 SVM。人站着不动，这个值稳稳在 1g 上下，那是重力。跌下去的那一下，它会先掉到接近 0，因为人是失重的。</p>
+<p>🟠 所以最早的阈值法就是三段式：</p>
+<p>落地前，总加速度低于 0.3g，持续一小段；</p>
+<p>紧接着来一个 2g 到 4g 的冲击尖峰；</p>
+<p>冲击之后，姿态角明显变了，并且十几秒不动。姿态角就是用重力在三轴上的投影算出来的倾斜角。</p>
+<p>三个条件按顺序都满足，才报一次。</p>
+<p>问题是，**这三段谁都能凑齐一部分**。蹲下会掉、拍桌子有尖峰、把帽子随手放下姿态角也变。误报全靠时间窗和姿态角去卡，参数调紧一点，别的场景又漏了。</p>
+<p>🟠 那我为什么没一上来就上模型？因为上模型也得先用阈值法采数据。现在做法是：原始波形按 50Hz 全量存盘，触发前后各留两秒，攒够真实样本再标。特征都是现成的，窗口内的最大值、均值、方差、过零率，加上冲击前后的姿态角差。一棵很浅的决策树，或者几 KB 的小网络，STM32 上毫秒级出结果，内存占不到十 KB。</p>
+<p>🟠 但是最贵的不是模型，是数据。工地上没人愿意配合你演一百次跌倒，漏报和误报的取舍只能靠长期的现场数据去画线，**没法靠论文里的曲线画线。**</p>
+<p>说白了，阈值法不是笨，它是你和传感器之间的第一份合同：先把物理规律摸清，再让模型补细节。不用急着上神经网络，先把原始波形存好，存满三个月，你会感谢自己。</p>
+<p>🔖 #嵌入式 #跌倒检测 #传感器算法 #端侧AI #STM32</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
