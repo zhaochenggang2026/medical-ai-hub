@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261219 选题164 AI写STM32半年实测 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-19 · 自动生成</div>
+  <p>🟠 **去年底的一个深夜，我让 AI 帮我写一段 SPI 加 DMA 的采集代码。** 编译一次过，烧进去跑，示波器上却每隔几千帧就少一个字节。**那一刻我开始重新认识这个「写得飞快」的东西。**</p>
+<p>🟠 先说好的一面。半年下来，AI 最稳的是「结构性」的活：HAL 初始化的骨架、寄存器位域的计算、状态机的分支框架、一堆重复的解析函数，还有顺手补上的注释。这类代码有标准答案，它写得比我快，我也乐意让它写。**真正省下的，是那些不需要动脑、但很耗时间和手感的样板活。**</p>
+<p>🟠 碰上真正卡人的地方，它就开始露怯。ST 的参考手册写得再细，芯片内部仍有大量说不清的东西：时钟树某一路分频差一档会怎样、勘误手册里某个外设在特定条件下的怪癖、这块板子上引脚复用和别的外设打架。**这些不在语料里，它就只能给你一个「看起来合理」的答案。**</p>
+<p>🟠 我踩过的坑基本集中三类。**时钟配置**：PLL 分频算得对，却忘了某个外设的时钟使能让代码跑不起来。**中断与 DMA 的竞争**：优先级和标志位清除顺序错了，平时没事，负载一高就偶发丢数。**初始化顺序**：外设还没使能就开始配寄存器，仿真没问题，上板就哑。这三类有个共同点，**全部能编译通过。**</p>
+<p>🟠 现在我的用法固定了：先喂给它手册里相关的几段寄存器描述，写清用的是 HAL 还是裸机、主频多少、编译器版本；让它先列出假设再写代码；代码出来我逐行看寄存器顺序和中断部分；最后逻辑分析仪和串口自己验。**AI 负责出草稿，签字的是我。**</p>
+<p>🟠 半年下来我的结论是：它像一位写得很快、从不嫌烦、但从不负责的同事。把三小时的样板活压成二十分钟，这件事它做得到。**也正因为从不负责，所有需要负责的地方，只能你来。**</p>
+<p>🔖 #嵌入式 #STM32 #AI编程 #HAL库 #代码审查 #调试</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
