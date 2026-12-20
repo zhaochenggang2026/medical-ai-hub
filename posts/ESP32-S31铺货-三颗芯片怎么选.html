@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32-S31铺货，三颗芯片怎么选 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-20 · 自动生成</div>
+  <h1>ESP32-S31铺货，三颗芯片怎么选</h1>
+<p>&gt; 小红书选题序号 165：「ESP32-S31 终于铺货了：双核 RISC-V 320MHz + Wi-Fi 6，做嵌入式 AI 的该不该换平台」</p>
+<h2>发布标题（20字内）</h2>
+<p>ESP32-S31铺货，三颗芯片怎么选</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **前天晚上十一点，我把一块 4.3 寸屏的开发板接上电脑，烧了个语音唤醒的 demo，屏幕刷新顺得有点不真实。** 那一刻我有点恍惚：半年前为了同一件事，我在 RK3588 上装系统、调配设备树，折腾了三个周末。</p>
+<p>🟠 这半年选型表上最容易混在一起的是三颗芯片：**STM32N6、ESP32-S31、RK3588**。它们都自称「边缘 AI」，但干的根本不是同一件事。</p>
+<p>STM32N6 是 Cortex-M55 跑 800MHz，加自家 Neural-ART NPU，标称 600 GOPS，片上 4.2MB SRAM，不装操作系统。人话：**一块不会迟到、也不跑 Linux 的确定性单片机。**</p>
+<p>ESP32-S31 是这次铺货的主角。双核 RISC-V 跑 320MHz，另有一颗低功耗核，128 位 SIMD 通路，2.4G Wi-Fi 6 加蓝牙 5.4、Zigbee 和 Thread，封装里能叠 8 到 32MB PSRAM，摄像头、显示、JPEG 都有硬件单元。人话：**它把联网、屏、声音这三块最烦的活，包进了同一颗芯片。**</p>
+<p>RK3588 是 4 大核加 4 小核的 Linux 平台，NPU 6 TOPS。人话：**一台能跑完整操作系统的迷你电脑，代价是 DDR、电源芯片和多层板。**</p>
+<p>🟠 但是，这三组数字不能直接比。**GOPS 是给卷积准备的算力，SIMD 是给滤波和向量运算准备的通道**，量纲都不一样。S31 的双核更适合音频前端、去噪、小模型唤醒这种一直在跑但很轻的活；N6 的 NPU 是一帧一帧做推理；RK3588 那 6 TOPS 背后还拖着内存带宽和系统调度。**同一个模型换颗芯片，可能快三倍，也可能慢三倍。**</p>
+<p>🟠 真正的选型账有三笔。**BOM**：S31 叠封 PSRAM、内置射频，省掉走线和一堆射频认证，几千台的量这个差价很实。**时间**：上电到出结果，N6 是毫秒级；RK3588 从按下电源到应用起来是好几秒。**软件**：SDK 成熟度、调试手段、三年后固件谁维护，这笔最难算也最容易超。**硬件的钱一次性，软件的钱按月付。**</p>
+<p>🟠 我的判断：只做传感器加小模型，要确定性和长待机，别硬上 Linux；要联网、要屏、要语音，量产几千台又成本敏感，S31 现在时机正好；要跑视觉、多路视频或复杂界面，RK3588 那一层绕不开，但先算进电源树和布线的时间。</p>
+<p>如果你也被卡在选型，先别翻跑分表，写下三个问题：产品插不插电、几秒内要出结果、三年后固件谁维护。写完，答案基本就有了。</p>
+<p>🔖 #嵌入式 #端侧AI #ESP32 #STM32 #RK3588 #选型</p>
+<h2>标签</h2>
+<p>#嵌入式 #端侧AI #ESP32 #STM32 #RK3588 #选型</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
