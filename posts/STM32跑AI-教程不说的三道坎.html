@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM32跑AI，教程不说的三道坎 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-22 · 自动生成</div>
+  <h1>STM32跑AI，教程不说的三道坎</h1>
+<p>&gt; 小红书选题序号 167：「303k播放的STM32部署AI：教程不会告诉你的内存、精度和认证三道坎」</p>
+<h2>发布标题（20字内）</h2>
+<p>STM32跑AI，教程不说的三道坎</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **凌晨一点，我盯着 X-CUBE-AI 生成的资源报告，RAM 那一行标红了，心里一下凉了半截。** 电脑上跑得好好的模型，一到板子上连初始化都过不去。</p>
+<p>🟠 最近 B 站有个三十万播放的 STM32 跑 AI 教程，评论区问得最多的是同一句话：Demo 跑通了，然后呢。**我的答案是还有三道坎，教程基本都不讲。**</p>
+<p>🟠 第一道是内存。模型权重、激活值、中间 buffer，都得挤进那几百 KB 的 SRAM 和 Flash。**人话：给你一个固定大小的行李箱，装不下只能往外扔东西。** 常用的办法是砍通道、转 int8、把大层拆开分块算。这一步没有巧劲，只能对着资源报告一层层抠。</p>
+<p>🟠 第二道是精度。float 转 int8，本质是把小数四舍五入，**人话：尺子刻度变粗了，读出来的数就会偏**。校准集如果盖不住现场数据，指标准确率能掉几个点，而且你一时不知道掉在哪一层。稳妥做法是拿真实采集的样本做校准，逐层看误差，关键的层单独留高精度。</p>
+<p>🟠 第三道最容易被跳过：工程化。教程里的程序只有一条直道，真实设备要遇上电时序、传感器异常、看门狗、日志追溯，一个都不能少。**人话：拿到驾照只要开对一遍，跑十年产线要的是每次都开对。** 工业现场还会看功能安全那一套，代码能不能追溯，异常状态怎么收场，都得提前想清楚。</p>
+<p>现在我的顺序反过来：**先算内存和算力预算，再挑模型，最后才动代码。** 跑通只是起点，能一直在现场跑才值钱。你那块板子上，第一道坎卡在哪？</p>
+<p>🔖 #嵌入式 #STM32 #端侧AI #边缘计算 #AI部署</p>
+<h2>标签</h2>
+<p>#嵌入式 #STM32 #端侧AI #边缘计算 #AI部署</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
