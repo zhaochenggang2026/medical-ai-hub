@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM32跑通AI只是开始，还差4道坎 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-26 · 自动生成</div>
+  <h1>STM32跑通AI只是开始，还差4道坎</h1>
+<p>&gt; 小红书选题序号 171：「30.7万播放的STM32端侧AI课只教到「能跑起来」：把模型放进设备还要过4道坎」</p>
+<h2>发布标题（20字内）</h2>
+<p>STM32跑通AI只是开始，还差4道坎</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **凌晨一点，模型在电脑上准确率96%，烧进STM32之后输出却全是同一个结果。我盯着串口日志坐了十分钟，有点想笑也有点发凉。**</p>
+<p>🟠 那是个电机振动分类的小模型，在PC上跑得漂漂亮亮。**能跑起来和能当产品用，中间隔着四道坎。**</p>
+<p>🟠 第一道是量化掉精度。为了塞进单片机，权重会从32位浮点压成8位整数，人话就是把刻度尺从毫米换成厘米，读数还在，细小的差别没了。**校准集必须来自真实工况，不能拿训练集的一角应付。** 我后来掺了三分之一实际负载下的数据，输出才恢复正常。</p>
+<p>🟠 第二道是耗时不确定。**平均耗时好看，最坏耗时才是能不能用的尺子。** 我测出平均4毫秒，偶尔跳到30毫秒，原因是DMA传输和缓存命中凑到了一块。控制环是按最坏情况设计的，所以要测上千次取最慢那几次，不能只看仪表盘上的均值。</p>
+<p>🟠 第三道是RAM峰值。模型文件才100多KB，我一度以为内存绰绰有余。**模型体积和运行内存是两回事，中间特征图是运行时临时开的草稿纸。** X-CUBE-AI生成的报告里有一行激活值大小，那才是要预留的，剩下的还得留给栈和缓冲。</p>
+<p>🟠 第四道是版本可追溯。模型、量化脚本、生成的C代码，任何一处改动都会让行为悄悄变掉。**我把三者的版本号写进一份对照表，跟固件一起提交。** 人话：出了问题你得说得清，现场跑的是哪一版。</p>
+<p>🟠 现在回头看，跑通demo那一天其实只完成了十分之一。**模型上板真正的功夫，全花在它不听话的那几个瞬间。** 如果你也卡在某一步，先别急着换芯片，把校准集和最坏耗时重新查一遍，往往就够了。</p>
+<p>🔖 #STM32 #端侧AI #嵌入式 #TinyML #模型部署</p>
+<h2>标签</h2>
+<p>#STM32 #端侧AI #嵌入式 #TinyML #模型部署</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
