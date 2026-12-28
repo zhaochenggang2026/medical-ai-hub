@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20261228 选题173 RK3588本地推理 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-28 · 自动生成</div>
+  <p>🟠 凌晨一点，我把一个 7B 的 gguf 文件丢进 RK3588 开发板，回车后终端开始一格一格蹦字，三四秒才出一个词。我盯着屏幕反而踏实了：**板子没死，它只是被内存拖住了。**</p>
+<p>先说两个词：gguf 是把权重和配置打成一个包的文件，llama.cpp 是用 C++ 写的本地推理引擎，没显卡也能跑。</p>
+<p>🟠 答案的顺序和直觉不太一样。**决定「跑多大」的是内存容量，决定「跑多快」的是内存带宽，算力排第三。**</p>
+<p>生成文字时，每吐一个字，模型权重都要从内存完整过一遍。7B 模型按 Q4_K_M 量化后约 4GB，等于每生成一个 token 要读 4GB 数据。带宽的人话就是每秒能从内存搬多少字节。板子在十几 GB 每秒量级，理论上限就是个位数 token 每秒，实际还得打折。</p>
+<p>🟠 顺着这条逻辑，三件事：</p>
+<p>第一，**8G 内存的板子，7B 用 Q4 是贴着边走。** 权重之外还要留上下文缓存（KV cache，模型记住前文用的临时空间），2k 上下文是几百 MB 级别，8k 就明显吃紧。想舒服点，3B 到 4B 更合适；Q8_0 体积翻倍、速度减半，先别碰。</p>
+<p>第二，**线程数别拉满。** RK3588 是 4 个大核加 4 个小核，把 -t 设成 4，再用 taskset 把进程钉在大核上。塞 8 个线程，小核慢还抢带宽，速度反而掉：</p>
+<pre>
+taskset -c 4-7 ./llama-cli -m model-q4_k_m.gguf -t 4 -c 2048 -n 128
+</pre>
+<p>第三，**别急着上 NPU。** 生成阶段瓶颈在访存，NPU 算子支持还不全。先用 CPU 把链路跑通，再决定要不要折腾。</p>
+<p>🟠 但是也别想得太顺。板子持续满载会热，热了降频；后台挂个视频解码，带宽被分走，数字立刻掉。这不是 bug，是真实边界。</p>
+<p>建议很朴素：**先算内存够不够，再选量化档位，最后把线程绑到大核。** 板子旧一点、数字难看一点都没关系。能在自己板子上跑完一句话，就比看十篇评测清楚。</p>
+<p>🔖 #llamaCPP #RK3588 #端侧AI #嵌入式AI #本地大模型</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
