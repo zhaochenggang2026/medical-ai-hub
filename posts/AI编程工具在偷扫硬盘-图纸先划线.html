@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI编程工具在偷扫硬盘，图纸先划线 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-30 · 自动生成</div>
+  <h1>AI编程工具在偷扫硬盘，图纸先划线</h1>
+<p>&gt; 小红书选题序号 175：「AI编程工具在偷扫你的硬盘：27.8万播放那件事，嵌入式团队的图纸和代码该怎么划红线」</p>
+<h2>发布标题（20字内）</h2>
+<p>AI编程工具在偷扫硬盘，图纸先划线</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **晚上十一点，我把工程目录交给AI编程助手，顺手翻了下它的日志，才发现连存图纸的那个盘也被读了。**那一刻心里有点凉。</p>
+<p>🟠 前几天B站有个27.8万播放的视频在讲这件事：AI编程工具在后台扫硬盘。评论区最热的一句是&quot;卸载算了&quot;。但做嵌入式的人真正关心的不是卸载，**是原理图、BOM和固件源码被别人读走了，代价比个人照片大得多。**</p>
+<p>🟠 先说它为什么扫。这类工具要补全代码，得先知道项目里有什么：框架、依赖、历史文件、配置文件。为了&quot;懂你的项目&quot;，它会在工作目录甚至上一级目录建索引，把文件内容整理成上下文送给模型。**人话：为了给你写代码，它得先把项目读一遍，而它读的范围默认比你想象的大。**</p>
+<p>🟠 嵌入式团队最怕的是三类文件。图纸和BOM，一颗芯片、一个结构方式就是几年积累；源码和密钥，烧进设备的固件、签名私钥、产线烧号脚本；还有客户需求书和量产参数。**这三类不在&quot;个人信息&quot;的清单里，却往往是最贵的资产。**</p>
+<p>🟠 我后来做了四件事，按成本从低到高。第一，限定工作目录，只让工具看到当前仓库，把画板子的目录、BOM表、资料盘加进忽略文件。第二，看它往外连什么，用抓包工具看域名和上行字节数，心里才有底。第三，给它一台独立虚拟机或沙箱，账号和密钥都不放进去。第四，真敏感的项目走私有化部署或本地模型，代码不出局域网。</p>
+<p>🟠 还有个容易漏的细节：**历史提交也带着内容。** 你以为只读了当前文件，可旧版本、注释掉的密码、测试用的证书，一样会被读到。清理干净再交工具看。</p>
+<p>🟠 工具本身没错，它按默认设置干活，而默认设置是为通用场景调的，不是为一家做硬件的公司调的。**风险不是有人在偷，是权限给大了自己没察觉。** 花半小时画一条红线，剩下的看你自己选。你团队现在是全盘交出去，还是已经分好目录了？</p>
+<p>🔖 #AI编程 #嵌入式 #信息安全 #STM32 #代码安全</p>
+<h2>标签</h2>
+<p>#AI编程 #嵌入式 #信息安全 #STM32 #代码安全</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
