@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent教程都在聊天，我让它去接串口 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2026-12-31 · 自动生成</div>
+  <h1>Agent教程都在聊天，我让它去接串口</h1>
+<p>&gt; 小红书选题序号 176：「Agent教程到处都是聊天机器人，嵌入式工程师的Agent应该接串口、示波器和测试台」</p>
+<h2>发布标题（20字内）</h2>
+<p>Agent教程都在聊天，我让它去接串口</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **周五晚上十一点，我照着B站一条13万播放的教程，终于把第一个Agent跑通了。它查完天气、写完周报，我抬头看见桌上那块还插着ST-Link的板子，突然觉得这东西离我很远。**</p>
+<p>🟠 这几天Agent教程到处都是，CSDN热榜上还挂着一个Agent沙盘。点开十个，九个在教：给模型接一堆API，做成网页小助手。评论区最常问的一句是「这跟嵌入式有什么关系」。</p>
+<p>🟠 差别在一个词：接口。聊天机器人背后全是HTTP，搜索、算数、查数据库，参数和返回都是固定的JSON，模型天生就会。**硬件世界没有这种统一接口，串口吐的是字节流，示波器要认SCPI命令，测试台还得先上电、等稳定、再触发。** 模型看一眼是看不懂的。</p>
+<p>🟠 所以中间得加一层翻译。我用的做法是MCP（Model Context Protocol，说人话就是写给模型的那份「你可以调用什么」的说明书）：把设备能力一个个包成工具。「读某个寄存器」一个工具，「抓十秒串口日志」一个工具。Agent不用懂UART时序，它只要知道传哪几个参数、拿回什么。</p>
+<p>🟠 顺序上我建议从最笨的开始。先只做只读工具，读串口、读寄存器，输出原样交回模型。跑通了再加动作类工具，而且要配白名单，烧写、改电压、清配置一律不给。**我那个合规审查平台也是这个思路，十二个工具全是MCP接口，只读或者只出报告。** 给权限的同时，留一个关门的开关。</p>
+<p>🟠 但是边界要说清楚：Agent擅长判断和整理，不擅长实时和控制。它有网络延迟，会一本正经地编，失败了还会自己重试。**所以中断里的时序活别交给它，让它去干测试编排、日志分析、参数比对、报告生成这些慢一拍的活。** 一块板子测两小时，它不困也不嫌烦。</p>
+<p>🟠 教程爱讲聊天，是因为聊天最好演示。**设备一直在桌上，只是没人把它翻译成模型能用的样子。** 今天不用做大，先包一个读串口的工具，把一行日志原样交给模型。你桌上那台设备，第一个想交给Agent做的是什么？</p>
+<h2>标签</h2>
+<p>#AIagent #嵌入式 #MCP #STM32 #自动化测试</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
