@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>做Agent交付，别信跑分先看审计日志 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2027-01-01 · 自动生成</div>
+  <h1>做Agent交付，别信跑分先看审计日志</h1>
+<p>&gt; 小红书选题序号 177：「Spring AI 还是 AgentScope，企业做 Agent 交付先别看性能榜，先看审计日志」</p>
+<h2>发布标题（20字内）</h2>
+<p>做Agent交付，别信跑分先看审计日志</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **周二晚上十点，一个做制造企业的朋友在群里问我：Spring AI 还是 AgentScope，你帮我定一个。我打开 CSDN，热榜上同一天挂着两篇讲 Agent 框架的文章，评论区吵得很热闹。**</p>
+<p>🟠 我先回了他一句：性能榜先别信。这类对比大多是几十行代码的小 demo，接两三个工具，换个模型分数就翻个面。**选框架，测的不是跑多快，是一年后出问题能不能查回去。**</p>
+<p>🟠 这里有个词叫审计日志。说人话就是：Agent 每调用一次工具，都留一行记录，谁发起、调了哪个工具、传了什么参数、拿回什么结果、最后哪句话引用了它。客户验收时问的往往不是「它多聪明」，而是「上个月那条结论，依据是哪次调用」。</p>
+<p>🟠 两个框架的差别其实在团队。Spring AI 长在 Java 生态里，**企业里的老系统大多用 Java，权限、日志、切面都是现成的，团队不用换栈。** AgentScope 更偏多智能体编排，多个角色互相传话的活它擅长，Python 团队和算法同学用起来顺。</p>
+<p>🟠 我自己那套合规审查平台走的是前者：十二个工具全用 MCP 包一层，每次调用落一条记录，参数和返回脱敏后留档。**关键不是「有日志」，而是四个问题能答出来：谁发起、用了哪个工具、参数和返回是什么、结论引用了哪条。** 少一个，半年后复盘就得靠猜。</p>
+<p>🟠 但也别把日志做太重。每次都存全量上下文，硬盘和费用都会涨。**先存工具名、参数摘要、返回摘要和模型版本，够追溯就行**，真出事了再按记录去翻原始文件。</p>
+<p>🟠 回到那个问题，我给的建议是：先看团队用什么语言，再看谁能把调用记录讲清楚。**跑分只决定你第一周爽不爽，审计日志决定你第一年能不能交代。** 你们选框架时，最先问的是性能还是可追溯？</p>
+<h2>标签</h2>
+<p>#AIagent #SpringAI #MCP #企业AI落地 #后端开发</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
