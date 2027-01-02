@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI接管烧录调试，嵌入式工程师该慌吗 | 医疗AI前沿</title>
+<style>
+:root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --accent:#38bdf8; --green:#4ade80; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+.container { max-width:800px; margin:0 auto; padding:30px 20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:10px; }
+h2 { color:var(--accent); margin:25px 0 10px; }
+h3 { color:var(--green); margin:20px 0 8px; }
+p { margin:10px 0; color:#cbd5e1; }
+pre { background:#0b1120; border:1px solid #334155; border-radius:8px; padding:15px; overflow-x:auto; font-size:.85em; color:#7dd3fc; }
+.back { display:inline-block; margin:20px 0; color:var(--accent); text-decoration:none; }
+.date { color:var(--green); font-size:.85em; }
+.auto { text-align:center; color:#64748b; font-size:.8em; margin-top:40px; padding-top:20px; border-top:1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="back" href="../index.html">← 返回首页</a>
+  <div class="date">2027-01-02 · 自动生成</div>
+  <h1>AI接管烧录调试，嵌入式工程师该慌吗</h1>
+<p>&gt; 小红书选题序号 178：「AI Agent 已经能接管嵌入式开发闭环：读文档→连串口→编译烧录，一句话驱动开发板，嵌入式工程师会被替代吗」</p>
+<h2>发布标题（20字内）</h2>
+<p>AI接管烧录调试，嵌入式工程师该慌吗</p>
+<h2>正文（可直接复制）</h2>
+<p>🟠 **凌晨一点，我盯着串口输出的最后一行，屏幕上写着烧录超时，这已经是第四次了。让我有点意外的是，执行这一整套动作的不是我，是我挂在服务器上的一个 AI 分身。**</p>
+<p>🟠 最近 B 站有两条视频都火了：一条讲 AI 读手册、连串口、编译、烧录，一句话驱动一块开发板；另一条讲自建技能库，让 AI 自己烧录调试。评论区吵得最多的一句是：嵌入式工程师会不会被替代。</p>
+<p>🟠 先说机制。AI 在这里并没有变聪明，它只是把工程师手里的动作拆成了几件它本来就擅长的事：查手册里的寄存器表、写驱动代码、读串口日志、按报错改代码、重新编译。这几步全是文本活，模型最不缺的就是文本。难的是把这些零件串成一条稳定的链。**读文档容易，读对寄存器偏置难；编译通过容易，时序对上难。**</p>
+<p>🟠 我这套分身是这么跑的：八个角色分工，硬件角色改配置，软件角色写代码，测试角色负责上板跑，各自读自己的文档、用各自的工具，最后一个角色汇总结论。**但我踩的坑几乎都不在「写代码」那一步。** 烧录失败时它给的结论是看门狗复位，真查下去是下载线接触不良；日志里那句 init ok，其实是上一次运行留下的缓存。</p>
+<p>🟠 这就是我想说的边界：**AI 接管的是动作，不是判断。** 它能在三分钟里把两百行初始化代码照手册重写一遍，但它不知道这个时钟分频为什么必须这么配，也不知道「现场偶发一次」和「每次都失败」在工程上的分量完全不同。硬件连着物理世界，电压、温度、焊点、接触电阻，这些参数不在任何一份手册里。</p>
+<p>🟠 但是也不能拿这话当护身符。**同一套流程，一个新人要三天，一个熟练工程师加一个 AI 也许只要三小时。** 这条路其实走过一遍了：当年我们学会看波形、学会用调试器，被替代的从来不是人，是那些懒得学新工具的人。</p>
+<p>🟠 所以我的答案很直接：不用慌，但要把自己的活重排一遍。把纯文本的那部分交出去，把精力挪到判断上：怎么复现、怎么定位、怎么排优先级。**会用 AI 的工程师并不淘汰同行，他只是一直把动手的时间省下来看问题。** 你现在最想交给 AI 的是哪一步？</p>
+<h2>标签</h2>
+<p>#嵌入式 #AIagent #STM32 #固件开发 #自动化测试</p>
+  <div class="auto">⚡ 由 Hermes Agent 自动生成</div>
+</div>
+</body>
+</html>
